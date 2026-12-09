@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">QVM-Lite cross-platform CI results</title>
+  <desc id="desc">GitHub Actions CI run 48193404311: Windows, Ubuntu and macOS each ran 28 test suites with 315 tests passed and 0 failures.</desc>
+  <defs>
+    <style>
+      .bg    { fill: #0B101C; }
+      .card  { fill: #121A2B; stroke: #24405E; stroke-width: 1.5; }
+      .ok    { fill: #7ED37E; }
+      .ttl   { fill: #5EC8F0; font: 600 20px "Segoe UI", system-ui, sans-serif; }
+      .sub   { fill: #8A94A6; font: 400 13px "Segoe UI", system-ui, sans-serif; }
+      .osname{ fill: #D8DEE9; font: 600 17px "Segoe UI", system-ui, sans-serif; }
+      .ostat { fill: #7ED37E; font: 600 13px "Segoe UI", system-ui, sans-serif; }
+      .big   { fill: #D8DEE9; font: 700 40px "Segoe UI", system-ui, sans-serif; }
+      .bigl  { fill: #8A94A6; font: 400 12px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.06em; }
+      .mono  { fill: #A9B7CB; font: 400 12px Consolas, "Cascadia Mono", monospace; }
+      .chk   { fill: #7ED37E; font: 400 13px "Segoe UI", system-ui, sans-serif; }
+      .lbl   { fill: #6B7686; font: 400 12px "Segoe UI", system-ui, sans-serif; }
+      .rule  { stroke: #24405E; stroke-width: 1; }
+      .pill  { fill: #14251B; stroke: #3E7B45; stroke-width: 1; }
+      .pillt { fill: #9BE49B; font: 400 12px Consolas, "Cascadia Mono", monospace; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="560"/>
+
+  <text class="ttl" x="48" y="50">Cross-platform validation — GitHub Actions</text>
+  <text class="sub" x="48" y="74">CI run 48193404311 · triggered by the v0.1.0 release commit · all jobs completed successfully</text>
+  <line class="rule" x1="48" y1="90" x2="1152" y2="90"/>
+
+  <!-- ==================== Windows ==================== -->
+  <rect class="card" x="48" y="116" width="352" height="250" rx="10"/>
+  <circle class="ok" cx="74" cy="146" r="6"/>
+  <text class="osname" x="92" y="152">Windows</text>
+  <text class="ostat"  x="92" y="172">test (windows-latest)</text>
+  <text class="big"    x="70" y="228">315</text>
+  <text class="bigl"   x="70" y="248">TESTS PASSED</text>
+  <text class="big"    x="212" y="228">28</text>
+  <text class="bigl"   x="212" y="248">TEST SUITES</text>
+  <text class="big"    x="316" y="228">0</text>
+  <text class="bigl"   x="316" y="248">FAILURES</text>
+  <rect class="pill" x="70" y="270" width="150" height="24" rx="12"/>
+  <text class="pillt" x="82" y="287">✓ Release Build</text>
+  <rect class="pill" x="228" y="270" width="92" height="24" rx="12"/>
+  <text class="pillt" x="240" y="287">✓ fmt</text>
+  <rect class="pill" x="70" y="302" width="100" height="24" rx="12"/>
+  <text class="pillt" x="82" y="319">✓ Clippy</text>
+  <rect class="pill" x="178" y="302" width="132" height="24" rx="12"/>
+  <text class="pillt" x="190" y="319">✓ 4 examples</text>
+  <text class="lbl" x="70" y="348">x86_64 · MSVC toolchain</text>
+
+  <!-- ==================== Ubuntu ==================== -->
+  <rect class="card" x="424" y="116" width="352" height="250" rx="10"/>
+  <circle class="ok" cx="450" cy="146" r="6"/>
+  <text class="osname" x="468" y="152">Ubuntu</text>
+  <text class="ostat"  x="468" y="172">test (ubuntu-latest)</text>
+  <text class="big"    x="446" y="228">315</text>
+  <text class="bigl"   x="446" y="248">TESTS PASSED</text>
+  <text class="big"    x="588" y="228">28</text>
+  <text class="bigl"   x="588" y="248">TEST SUITES</text>
+  <text class="big"    x="692" y="228">0</text>
+  <text class="bigl"   x="692" y="248">FAILURES</text>
+  <rect class="pill" x="446" y="270" width="150" height="24" rx="12"/>
+  <text class="pillt" x="458" y="287">✓ Release Build</text>
+  <rect class="pill" x="604" y="270" width="92" height="24" rx="12"/>
+  <text class="pillt" x="616" y="287">✓ fmt</text>
+  <rect class="pill" x="446" y="302" width="100" height="24" rx="12"/>
+  <text class="pillt" x="458" y="319">✓ Clippy</text>
+  <rect class="pill" x="554" y="302" width="132" height="24" rx="12"/>
+  <text class="pillt" x="566" y="319">✓ 4 examples</text>
+  <text class="lbl" x="446" y="348">x86_64 · GNU toolchain</text>
+
+  <!-- ==================== macOS ==================== -->
+  <rect class="card" x="800" y="116" width="352" height="250" rx="10"/>
+  <circle class="ok" cx="826" cy="146" r="6"/>
+  <text class="osname" x="844" y="152">macOS</text>
+  <text class="ostat"  x="844" y="172">test (macos-latest)</text>
+  <text class="big"    x="822" y="228">315</text>
+  <text class="bigl"   x="822" y="248">TESTS PASSED</text>
+  <text class="big"    x="964" y="228">28</text>
+  <text class="bigl"   x="964" y="248">TEST SUITES</text>
+  <text class="big"    x="1068" y="228">0</text>
+  <text class="bigl"   x="1068" y="248">FAILURES</text>
+  <rect class="pill" x="822" y="270" width="150" height="24" rx="12"/>
+  <text class="pillt" x="834" y="287">✓ Release Build</text>
+  <rect class="pill" x="980" y="270" width="92" height="24" rx="12"/>
+  <text class="pillt" x="992" y="287">✓ fmt</text>
+  <rect class="pill" x="822" y="302" width="100" height="24" rx="12"/>
+  <text class="pillt" x="834" y="319">✓ Clippy</text>
+  <rect class="pill" x="930" y="302" width="132" height="24" rx="12"/>
+  <text class="pillt" x="942" y="319">✓ 4 examples</text>
+  <text class="lbl" x="822" y="348">arm64 runner</text>
+
+  <!-- ==================== footer ==================== -->
+  <line class="rule" x1="48" y1="396" x2="1152" y2="396"/>
+  <text class="sub" x="48" y="424">Each platform ran the full suite plus every example through run → assemble → exec → inspect, and a same-seed reproducibility check.</text>
+  <text class="lbl" x="48" y="452">Windows local baseline is identical: 28 suites · 315 tests · 0 failures · release build · fmt · clippy.</text>
+  <text class="mono" x="48" y="486">https://github.com/evangel2022/QVM-Lite/actions/runs/48193404311</text>
+  <text class="lbl"  x="48" y="520">QVM-Lite is a classical state-vector simulator; these tests validate the simulator, not quantum hardware.</text>
+</svg>

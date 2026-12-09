@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title desc">
+  <title id="title">QVM-Lite logo</title>
+  <desc id="desc">A rounded dark badge containing a cyan Bloch-sphere ring crossed by an orbiting amplitude curve and a central quantum dot.</desc>
+  <defs>
+    <style>
+      .badge  { fill: #0B101C; }
+      .rim    { stroke: #5EC8F0; stroke-width: 3.5; fill: none; }
+      .merid  { stroke: #2E6F92; stroke-width: 2; fill: none; }
+      .orbit  { stroke: #A78BFA; stroke-width: 2.5; fill: none; opacity: 0.9; }
+      .core   { fill: #5EC8F0; }
+      .halo   { fill: #5EC8F0; opacity: 0.18; }
+    </style>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5EC8F0"/>
+      <stop offset="100%" stop-color="#4E9AD9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- rounded dark badge -->
+  <rect class="badge" x="2" y="2" width="124" height="124" rx="26" fill="#0B101C"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" fill="none" stroke="#1E3450" stroke-width="2"/>
+
+  <!-- Bloch-sphere style circle -->
+  <circle class="rim" cx="64" cy="64" r="38" stroke="url(#ringGrad)"/>
+
+  <!-- equator ellipse (perspective) -->
+  <ellipse class="merid" cx="64" cy="64" rx="38" ry="13"/>
+
+  <!-- vertical meridian -->
+  <ellipse class="merid" cx="64" cy="64" rx="13" ry="38"/>
+
+  <!-- orbiting amplitude curve (a real signal trace, not decoration spam) -->
+  <path class="orbit" d="M28,64 C36,40 48,88 64,64 C80,40 92,88 100,64"/>
+
+  <!-- central quantum dot -->
+  <circle class="halo" cx="64" cy="64" r="13"/>
+  <circle class="core"  cx="64" cy="64" r="6.5"/>
+</svg>

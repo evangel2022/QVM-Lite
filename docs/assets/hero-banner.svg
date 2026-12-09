@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">QVM-Lite — quantum assembly language and virtual machine</title>
+  <desc id="desc">Project banner: QVM-Lite is a quantum assembly language and virtual machine with classical state-vector simulation on CPU.</desc>
+  <defs>
+    <style>
+      .bg    { fill: #0B101C; }
+      .name  { fill: #E8EEF7; font: 700 46px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.5px; }
+      .tag   { fill: #5EC8F0; font: 500 19px "Segoe UI", system-ui, sans-serif; }
+      .desc  { fill: #8A94A6; font: 400 14px "Segoe UI", system-ui, sans-serif; }
+      .chip  { fill: #14233A; stroke: #2C4C6E; stroke-width: 1; }
+      .chipt { fill: #9FB3CB; font: 400 12px Consolas, "Cascadia Mono", monospace; }
+      .ver   { fill: #0B101C; font: 600 13px "Segoe UI", system-ui, sans-serif; }
+      .rim   { stroke: #5EC8F0; stroke-width: 3; fill: none; }
+      .merid { stroke: #2E6F92; stroke-width: 1.8; fill: none; }
+      .orbit { stroke: #A78BFA; stroke-width: 2.2; fill: none; opacity: 0.9; }
+      .core  { fill: #5EC8F0; }
+      .halo  { fill: #5EC8F0; opacity: 0.16; }
+    </style>
+    <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5EC8F0"/>
+      <stop offset="100%" stop-color="#4E9AD9"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B101C" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F1930"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="bg" width="1200" height="260"/>
+  <rect x="0" y="0" width="1200" height="260" fill="url(#glow)"/>
+  <line x1="48" y1="212" x2="1152" y2="212" stroke="#1E3450" stroke-width="1"/>
+
+  <!-- logo mark -->
+  <g transform="translate(56,58)">
+    <rect x="0" y="0" width="132" height="132" rx="28" fill="#0E1626" stroke="#1E3450" stroke-width="2"/>
+    <circle class="rim"   cx="66" cy="66" r="40" stroke="url(#rimGrad)"/>
+    <ellipse class="merid" cx="66" cy="66" rx="40" ry="14"/>
+    <ellipse class="merid" cx="66" cy="66" rx="14" ry="40"/>
+    <path class="orbit" d="M26,66 C36,40 50,92 66,66 C82,40 96,92 106,66"/>
+    <circle class="halo" cx="66" cy="66" r="14"/>
+    <circle class="core" cx="66" cy="66" r="7"/>
+  </g>
+
+  <!-- wordmark -->
+  <text class="name" x="216" y="104">QVM-Lite</text>
+  <rect x="446" y="76" width="62" height="26" rx="13" fill="#5EC8F0"/>
+  <text class="ver" x="458" y="94">v0.1.0</text>
+
+  <text class="tag"  x="216" y="140">Quantum assembly language &amp; virtual machine</text>
+  <text class="desc" x="216" y="168">Rust · state-vector simulation on a classical CPU · not a physical quantum processor</text>
+
+  <!-- feature chips -->
+  <rect class="chip" x="216" y="184" width="96"  height="24" rx="12"/><text class="chipt" x="230" y="200">.qvma ISA</text>
+  <rect class="chip" x="320" y="184" width="104" height="24" rx="12"/><text class="chipt" x="334" y="200">QVMB bytecode</text>
+  <rect class="chip" x="432" y="184" width="78"  height="24" rx="12"/><text class="chipt" x="446" y="200">CLI + TUI</text>
+  <rect class="chip" x="518" y="184" width="118" height="24" rx="12"/><text class="chipt" x="532" y="200">315 tests · 3 OS</text>
+  <rect class="chip" x="644" y="184" width="96"  height="24" rx="12"/><text class="chipt" x="658" y="200">MIT License</text>
+
+  <!-- right-side amplitude motif -->
+  <g opacity="0.55" transform="translate(880,0)">
+    <path d="M0,120 C40,60 80,180 120,120 C160,60 200,180 240,120" stroke="#4E9AD9" stroke-width="2" fill="none"/>
+    <circle cx="30"  cy="120" r="3" fill="#5EC8F0"/>
+    <circle cx="90"  cy="120" r="3" fill="#5EC8F0"/>
+    <circle cx="150" cy="120" r="3" fill="#A78BFA"/>
+    <circle cx="210" cy="120" r="3" fill="#5EC8F0"/>
+  </g>
+</svg>

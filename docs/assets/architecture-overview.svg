@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">QVM-Lite architecture overview</title>
+  <desc id="desc">Assembly source flows through the Assembler into QVM bytecode, which the VM executes against a state-vector simulator. The simulator hosts quantum gates, measurement and classical registers.</desc>
+  <defs>
+    <style>
+      .bg      { fill: #0B101C; }
+      .panel   { fill: #121A2B; stroke: #24405E; stroke-width: 1.5; }
+      .panelhi { fill: #16233A; stroke: #5EC8F0; stroke-width: 2; }
+      .title   { fill: #5EC8F0; font: 600 19px "Segoe UI", system-ui, sans-serif; }
+      .sub     { fill: #8A94A6; font: 400 13px "Segoe UI", system-ui, sans-serif; }
+      .body    { fill: #D8DEE9; font: 400 14px "Segoe UI", system-ui, sans-serif; }
+      .mono    { fill: #D8DEE9; font: 400 14px Consolas, "Cascadia Mono", monospace; }
+      .monoki  { fill: #F0C85E; font: 400 13px Consolas, "Cascadia Mono", monospace; }
+      .arrow   { stroke: #4E9AD9; stroke-width: 2.5; fill: none; }
+      .arrowh  { stroke: #5EC8F0; stroke-width: 2.5; fill: none; }
+      .lbl     { fill: #8A94A6; font: 400 12px "Segoe UI", system-ui, sans-serif; }
+      .badge   { fill: #1B2A44; stroke: #3B5C86; stroke-width: 1; }
+      .badgetx { fill: #A9B7CB; font: 400 12px Consolas, "Cascadia Mono", monospace; }
+      .purple  { fill: #A78BFA; font: 600 13px "Segoe UI", system-ui, sans-serif; }
+      .purpanel{ fill: #1A1730; stroke: #6D5BD0; stroke-width: 1.5; }
+      .good    { fill: #7ED37E; font: 400 12px Consolas, "Cascadia Mono", monospace; }
+    </style>
+    <marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#4E9AD9"/>
+    </marker>
+    <marker id="ah2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#5EC8F0"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="720"/>
+
+  <!-- header -->
+  <text class="title" x="48" y="52">QVM-Lite — Architecture Overview</text>
+  <text class="sub" x="48" y="76">Quantum assembly language and virtual machine · classical state-vector simulation on CPU</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#24405E" stroke-width="1"/>
+
+  <!-- ============ Stage 1: Assembly ============ -->
+  <rect class="panel" x="48" y="126" width="228" height="196" rx="10"/>
+  <text class="title" x="66" y="156" font-size="16">Assembly</text>
+  <text class="sub" x="66" y="176">source text · .qvma</text>
+  <text class="mono" x="66" y="206">QALLOC q0</text>
+  <text class="mono" x="66" y="228">QALLOC q1</text>
+  <text class="mono" x="66" y="250">H q0</text>
+  <text class="mono" x="66" y="272">CNOT q0, q1</text>
+  <text class="mono" x="66" y="294">MEASURE q0, r0</text>
+  <text class="mono" x="66" y="316">HALT</text>
+
+  <!-- arrow 1 -->
+  <line class="arrow" x1="282" y1="224" x2="330" y2="224" marker-end="url(#ah)"/>
+  <text class="lbl" x="306" y="212" text-anchor="middle">parse</text>
+
+  <!-- ============ Stage 2: Assembler ============ -->
+  <rect class="panel" x="336" y="126" width="228" height="196" rx="10"/>
+  <text class="title" x="354" y="156" font-size="16">Assembler</text>
+  <text class="sub" x="354" y="176">lex → parse → resolve → check</text>
+  <text class="body" x="354" y="206">· labels &amp; relative jumps</text>
+  <text class="body" x="354" y="230">· symbol resolution</text>
+  <text class="body" x="354" y="254">· semantic diagnostics</text>
+  <text class="body" x="354" y="278">· source map</text>
+  <rect class="badge" x="354" y="292" width="150" height="24" rx="4"/>
+  <text class="badgetx" x="362" y="309">42 diagnostic codes</text>
+
+  <!-- arrow 2 -->
+  <line class="arrow" x1="570" y1="224" x2="618" y2="224" marker-end="url(#ah)"/>
+  <text class="lbl" x="594" y="212" text-anchor="middle">link</text>
+
+  <!-- ============ Stage 3: Bytecode ============ -->
+  <rect class="panel" x="624" y="126" width="228" height="196" rx="10"/>
+  <text class="title" x="642" y="156" font-size="16">Bytecode</text>
+  <text class="sub" x="642" y="176">container · .qbc</text>
+  <text class="mono" x="642" y="206">QVMB · format 1.0 · ISA 1.0</text>
+  <text class="body" x="642" y="232">· Code section</text>
+  <text class="body" x="642" y="256">· Source map</text>
+  <text class="body" x="642" y="280">· Constants · Metadata</text>
+  <rect class="badge" x="642" y="292" width="164" height="24" rx="4"/>
+  <text class="badgetx" x="650" y="309">CRC-32 + full verifier</text>
+
+  <!-- arrow 3 -->
+  <line class="arrow" x1="858" y1="224" x2="906" y2="224" marker-end="url(#ah)"/>
+  <text class="lbl" x="882" y="212" text-anchor="middle">load</text>
+
+  <!-- ============ Stage 4: VM ============ -->
+  <rect class="panelhi" x="912" y="126" width="240" height="196" rx="10"/>
+  <text class="title" x="930" y="156" font-size="16">Virtual Machine</text>
+  <text class="sub" x="930" y="176">Ready → Running → Halted | Failed</text>
+  <text class="body" x="930" y="206">· 32 ISA opcodes</text>
+  <text class="body" x="930" y="230">· program counter</text>
+  <text class="body" x="930" y="254">· classical registers r0…r63</text>
+  <text class="body" x="930" y="278">· per-shot step budget</text>
+  <rect class="badge" x="930" y="292" width="176" height="24" rx="4"/>
+  <text class="badgetx" x="938" y="309">seeded ChaCha20 RNG</text>
+
+  <!-- ============ Stage 5: State vector (big) ============ -->
+  <line class="arrowh" x1="1032" y1="326" x2="1032" y2="382" marker-end="url(#ah2)"/>
+  <text class="lbl" x="1048" y="360">execute</text>
+
+  <rect class="panelhi" x="48" y="392" width="1104" height="184" rx="10"/>
+  <text class="title" x="70" y="424" font-size="17">State Vector Simulator</text>
+  <text class="sub" x="70" y="446">complex amplitudes of the 2ⁿ basis states · simulated numerically on a classical CPU</text>
+  <text class="monoki" x="70" y="478">|ψ⟩  =  Σ  αᵢ |i⟩        αᵢ ∈ ℂ ,   Σ |αᵢ|² = 1</text>
+
+  <!-- inner boxes -->
+  <rect class="purpanel" x="70" y="498" width="330" height="58" rx="8"/>
+  <text class="purple" x="86" y="522">Quantum Gates</text>
+  <text class="body" x="86" y="544" font-size="13">H X Y Z S T SX · CNOT CZ SWAP CH · CCX CSWAP</text>
+
+  <rect class="purpanel" x="418" y="498" width="330" height="58" rx="8"/>
+  <text class="purple" x="434" y="522">Measurement</text>
+  <text class="body" x="434" y="544" font-size="13">Born rule · collapse · seeded, reproducible</text>
+
+  <rect class="purpanel" x="766" y="498" width="330" height="58" rx="8"/>
+  <text class="purple" x="782" y="522">Classical Registers</text>
+  <text class="body" x="782" y="544" font-size="13">r0…r63 · conditional jumps JMP_IF</text>
+
+  <!-- links between inner boxes -->
+  <line x1="400" y1="527" x2="418" y2="527" stroke="#6D5BD0" stroke-width="2"/>
+  <line x1="748" y1="527" x2="766" y2="527" stroke="#6D5BD0" stroke-width="2"/>
+
+  <!-- ============ Bottom: limits & scope ============ -->
+  <line x1="48" y1="606" x2="1152" y2="606" stroke="#24405E" stroke-width="1"/>
+  <text class="sub" x="48" y="632">Scope</text>
+  <text class="body" x="112" y="632">Classical state-vector simulator — not a quantum processor, no physical QPU execution.</text>
+  <text class="sub" x="48" y="658">Limits</text>
+  <text class="good" x="112" y="658">MAX_QUBITS = 16     ·     65 536 amplitudes     ·     256 MiB state-vector budget</text>
+  <text class="sub" x="48" y="684">Frontends</text>
+  <text class="body" x="112" y="684">CLI (qvm assemble / run / exec / inspect)   ·   Interactive TUI (Ratatui + Crossterm)</text>
+</svg>

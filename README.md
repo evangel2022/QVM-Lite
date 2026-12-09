@@ -1,34 +1,74 @@
-# QVM-Lite
+<p align="center">
+  <img src="docs/assets/logo.svg" width="104" height="104" alt="QVM-Lite logo">
+</p>
 
-**A quantum assembly virtual machine and classical state-vector simulator, written in Rust.**
+<h1 align="center">QVM-Lite</h1>
+
+<p align="center">
+  <b>Quantum assembly language &amp; virtual machine</b><br>
+  Classical state-vector simulation on a CPU — written in Rust
+</p>
+
+<p align="center">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-5EC8F0" alt="version 0.1.0"></a>
+  <img src="https://img.shields.io/badge/license-MIT-5EC8F0" alt="MIT license">
+  <img src="https://img.shields.io/badge/tests-315%20passing-7ED37E" alt="315 tests passing">
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Ubuntu%20%7C%20macOS-4E9AD9" alt="platforms">
+</p>
+
+<p align="center">
+  <img src="docs/assets/hero-banner.svg" alt="QVM-Lite banner">
+</p>
+
+---
+
+## What is QVM-Lite?
 
 QVM-Lite assembles QVM assembly (`.qvma`), stores verified programs as QVM
-bytecode (`.qbc`), and executes them on a simulated quantum state. It also ships
-an interactive terminal interface for stepping through a program and watching
-the state vector change.
+bytecode (`.qbc`), and executes them against a simulated quantum state. It also
+ships an interactive terminal interface for stepping through a program and
+watching the state vector change.
 
 > **QVM-Lite is a classical simulator of quantum programs.** It does **not** run
 > on physical quantum hardware, and it makes no claim of QPU execution. Every
 > measurement outcome is produced by a seeded pseudorandom number generator on
 > the CPU.
 
+> **Scope of V0.1.0:** at most **16 qubits** (`MAX_QUBITS = 16`); **no** GPU
+> acceleration is claimed; **no** claim of full OpenQASM compatibility.
+
 [简体中文](README.zh-CN.md) · [Architecture](docs/ARCHITECTURE.md) ·
-[ISA specification](docs/ISA-SPEC.md) 
-[Bytecode specification](docs/BYTECODE-SPEC.md) 
-[Assembly specification](docs/ASSEMBLY-SPEC.md) 
-[TUI design](docs/TUI-DESIGN.md)  [Changelog](CHANGELOG.md)
+[ISA specification](docs/ISA-SPEC.md) ·
+[Bytecode specification](docs/BYTECODE-SPEC.md) ·
+[Assembly specification](docs/ASSEMBLY-SPEC.md) ·
+[TUI design](docs/TUI-DESIGN.md) · [Changelog](CHANGELOG.md)
 
 ---
 
+## Architecture overview
+
+<p align="center">
+  <img src="docs/assets/architecture-overview.svg" alt="QVM-Lite architecture: Assembly → Assembler → Bytecode → VM → State Vector">
+</p>
+
+A program travels through five stages, each a separate crate with its own
+tests: **assembly source**, the **assembler**, the **`QVMB` bytecode container**,
+the **virtual machine**, and the **state-vector simulator** that hosts the
+quantum gates, measurement and classical registers.
+
 ## Table of contents
 
+- [What is QVM-Lite?](#what-is-qvm-lite)
+- [Architecture overview](#architecture-overview)
 - [Features](#features)
 - [Quick start](#quick-start)
+- [Quantum examples](#quantum-examples)
 - [Example output](#example-output)
 - [The four example programs](#the-four-example-programs)
 - [CLI reference](#cli-reference)
 - [Assembly at a glance](#assembly-at-a-glance)
 - [The interactive TUI](#the-interactive-tui)
+- [Cross-platform validation](#cross-platform-validation)
 - [Architecture limits](#architecture-limits)
 - [Default run limits](#default-run-limits)
 - [Workspace layout](#workspace-layout)
@@ -41,6 +81,7 @@ the state vector change.
 ---
 
 ## Features
+
 
 - **Complete toolchain in one binary.** Assemble, run, disassemble, inspect and
   interactively explore a program - no external tools required.
@@ -94,6 +135,16 @@ $ ./target/debug/qvm tui examples/bell.qvma
 ```
 
 On Windows use `.\target\debug\qvm.exe` instead of `./target/debug/qvm`.
+
+## Quantum examples
+
+<p align="center">
+  <img src="docs/assets/quantum-examples.svg" alt="Superposition, Bell state and GHZ state outcome distributions">
+</p>
+
+Superposition, the Bell state and the GHZ state as produced by the simulator.
+The bars are the **exact probabilities** computed from the state vector; the
+shipped programs reproduce them through repeated measurement.
 
 ## Example output
 
@@ -273,6 +324,18 @@ The full grammar, directive set and diagnostic-code table are in
 
 ## The interactive TUI
 
+<p align="center">
+  <img src="docs/assets/qvm-tui.png" alt="QVM-Lite TUI running examples/teleportation.qvma">
+</p>
+
+<p align="center"><sub>
+Real console capture of <code>qvm tui examples/teleportation.qvma</code> after
+pressing <code>R</code>. Six panels: assembly listing, quantum state,
+measurement histogram, and the execution trace showing the classical feedback
+jump <code>JMP_IF r2, 13</code> taken as <code>JMP 14</code>.
+</sub></p>
+
+
 `qvm tui` opens a six-panel interface built with **Ratatui 0.29** and
 **Crossterm 0.28**:
 
@@ -302,6 +365,25 @@ Compact at >= 70x20, Minimal at >= 40x12, and a single explanatory message below
 that. The terminal is restored on normal exit, on error and on panic.
 
 See [`docs/TUI-DESIGN.md`](docs/TUI-DESIGN.md) for the complete design.
+
+## Cross-platform validation
+
+<p align="center">
+  <img src="docs/assets/cross-platform-ci.svg" alt="CI results for Windows, Ubuntu and macOS">
+</p>
+
+Every push runs the full suite on three operating systems in
+[GitHub Actions](https://github.com/evangel2022/QVM-Lite/actions/runs/48193404311):
+
+| Platform | Runner | Test suites | Tests passed | Failures |
+|---|---|---:|---:|---:|
+| Windows | `windows-latest` | 28 | **315** | 0 |
+| Ubuntu | `ubuntu-latest` | 28 | **315** | 0 |
+| macOS | `macos-latest` | 28 | **315** | 0 |
+
+On each platform CI also builds in release mode, runs `cargo fmt --check`,
+`cargo clippy -- -D warnings`, and executes all four examples through
+`run → assemble → exec → inspect` plus a same-seed reproducibility check.
 
 ## Architecture limits
 

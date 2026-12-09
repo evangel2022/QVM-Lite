@@ -1,13 +1,40 @@
-# QVM-Lite
+<p align="center">
+  <img src="docs/assets/logo.svg" width="104" height="104" alt="QVM-Lite logo">
+</p>
 
-**用 Rust 实现的量子汇编虚拟机与经典状态向量模拟器。**
+<h1 align="center">QVM-Lite</h1>
+
+<p align="center">
+  <b>量子汇编语言与量子虚拟机</b><br>
+  在 CPU 上进行的经典状态向量模拟 — 使用 Rust 实现
+</p>
+
+<p align="center">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-5EC8F0" alt="version 0.1.0"></a>
+  <img src="https://img.shields.io/badge/license-MIT-5EC8F0" alt="MIT license">
+  <img src="https://img.shields.io/badge/tests-315%20passing-7ED37E" alt="315 tests passing">
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Ubuntu%20%7C%20macOS-4E9AD9" alt="platforms">
+</p>
+
+<p align="center">
+  <img src="docs/assets/hero-banner.svg" alt="QVM-Lite banner">
+</p>
+
+---
+
+## 项目简介
 
 QVM-Lite 可以汇编 QVM 汇编语言（`.qvma`），把经过验证的程序保存为 QVM 字节码
 （`.qbc`），并在模拟的量子态上执行它们。它还提供一个交互式终端界面，用于单步
 执行程序并观察状态向量的变化。
 
-> **QVM-Lite 是量子程序的经典模拟器。** 它**不能**在真实量子硬件上运行，也不对
-> QPU 执行作任何声明。每一次测量结果都由 CPU 上带种子的伪随机数生成器产生。
+> **QVM-Lite 是量子程序的经典模拟器，不是真实的量子处理器。** 它**不能**在真实
+> 量子硬件上运行，**不会执行物理 QPU 指令**，也不对 QPU 执行作任何声明。量子态与
+> 量子门全部通过经典数值计算模拟；每一次测量结果都由 CPU 上带种子的伪随机数生成器
+> 产生。
+
+> **V0.1.0 的范围边界：** 仅支持最多 **16 个量子比特**（`MAX_QUBITS = 16`）；
+> **不宣称** GPU 加速；**不宣称** OpenQASM 完整兼容。
 
 [English](README.md) · [架构设计](docs/ARCHITECTURE.md) ·
 [指令集规范](docs/ISA-SPEC.md) · [字节码规范](docs/BYTECODE-SPEC.md) ·
@@ -16,15 +43,29 @@ QVM-Lite 可以汇编 QVM 汇编语言（`.qvma`），把经过验证的程序�
 
 ---
 
+## 架构总览
+
+<p align="center">
+  <img src="docs/assets/architecture-overview.svg" alt="QVM-Lite 架构：汇编源码 → 汇编器 → 字节码 → 虚拟机 → 状态向量">
+</p>
+
+一个程序依次经过五个阶段，每个阶段都是独立的 crate 并配有各自的测试：
+**汇编源码** → **汇编器** → **`QVMB` 字节码容器** → **虚拟机** →
+承载量子门、测量与经典寄存器的**状态向量模拟器**。
+
 ## 目录
 
+- [项目简介](#项目简介)
+- [架构总览](#架构总览)
 - [特性](#特性)
 - [快速开始](#快速开始)
+- [量子示例](#量子示例)
 - [示例输出](#示例输出)
 - [四个示例程序](#四个示例程序)
 - [命令行参考](#命令行参考)
 - [汇编语言速览](#汇编语言速览)
 - [交互式 TUI](#交互式-tui)
+- [跨平台验证](#跨平台验证)
 - [架构限制](#架构限制)
 - [默认运行限制](#默认运行限制)
 - [工作区结构](#工作区结构)
@@ -37,6 +78,7 @@ QVM-Lite 可以汇编 QVM 汇编语言（`.qvma`），把经过验证的程序�
 ---
 
 ## 特性
+
 
 - **单个二进制中的完整工具链。** 汇编、运行、反汇编、检查与交互式探索一个程序，
   无需任何外部工具。
@@ -86,6 +128,15 @@ $ ./target/debug/qvm tui examples/bell.qvma
 ```
 
 在 Windows 上请使用 `.\target\debug\qvm.exe` 代替 `./target/debug/qvm`。
+
+## 量子示例
+
+<p align="center">
+  <img src="docs/assets/quantum-examples.svg" alt="叠加态、Bell 态与 GHZ 态的结果分布">
+</p>
+
+叠加态、Bell 态与 GHZ 态在模拟器中的输出结果。柱状条是依据状态向量计算得到的
+**精确概率**；随附的示例程序通过反复测量重现这些分布。
 
 ## 示例输出
 
@@ -257,6 +308,17 @@ HALT
 
 ## 交互式 TUI
 
+<p align="center">
+  <img src="docs/assets/qvm-tui.png" alt="QVM-Lite TUI 运行 examples/teleportation.qvma">
+</p>
+
+<p align="center"><sub>
+<code>qvm tui examples/teleportation.qvma</code> 按下 <code>R</code> 之后的真实控制台截图。
+六个面板分别显示：汇编列表、量子态、测量直方图，以及执行轨迹——其中可见经典反馈跳转
+<code>JMP_IF r2, 13</code> 被执行为 <code>JMP 14</code>。
+</sub></p>
+
+
 `qvm tui` 打开一个基于 **Ratatui 0.29** 与 **Crossterm 0.28** 构建的六面板界面：
 
 | 面板 | 内容 |
@@ -285,6 +347,26 @@ Minimal，更小则只显示一条说明信息。终端在正常退出、发生�
 都会恢复。
 
 完整设计见 [`docs/TUI-DESIGN.md`](docs/TUI-DESIGN.md)。
+
+## 跨平台验证
+
+<p align="center">
+  <img src="docs/assets/cross-platform-ci.svg" alt="Windows、Ubuntu 与 macOS 的 CI 结果">
+</p>
+
+每次推送都会在三个操作系统上通过
+[GitHub Actions](https://github.com/evangel2022/QVM-Lite/actions/runs/48193404311)
+运行完整测试：
+
+| 平台 | Runner | 测试套件 | 通过测试数 | 失败数 |
+|---|---|---:|---:|---:|
+| Windows | `windows-latest` | 28 | **315** | 0 |
+| Ubuntu | `ubuntu-latest` | 28 | **315** | 0 |
+| macOS | `macos-latest` | 28 | **315** | 0 |
+
+在每个平台上，CI 还会执行 Release 构建、`cargo fmt --check`、
+`cargo clippy -- -D warnings`，并让四个示例完整走一遍
+`run → assemble → exec → inspect`，再做一次相同种子的可复现性校验。
 
 ## 架构限制
 
