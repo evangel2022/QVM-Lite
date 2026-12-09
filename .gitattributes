@@ -1,0 +1,19 @@
+# Normalize line endings so the same bytes reach every platform.
+#
+# The repository is developed on Windows. Without this file, Git's default
+# `core.autocrlf` behaviour would store CRLF in the working tree and can hand
+# CRLF content to Linux/macOS CI runners, which breaks shell/py/bash tooling and
+# makes `cargo fmt --check` sensitive to the checkout platform.
+* text=auto eol=lf
+
+# Windows-specific batch/powershell scripts (none today, kept for future use)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets must never be converted.
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.qbc binary

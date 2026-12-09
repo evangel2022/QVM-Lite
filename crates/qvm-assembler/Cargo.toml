@@ -1,0 +1,19 @@
+[package]
+name = "qvm-assembler"
+description = "QVM-Lite assembler: lexer, parser, semantic analysis and diagnostics for .qvma"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "qvm_assembler"
+path = "src/lib.rs"
+
+[dependencies]
+qvm-isa = { workspace = true }
+qvm-bytecode = { workspace = true }

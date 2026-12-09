@@ -1,0 +1,22 @@
+[package]
+name = "qvm-tui"
+description = "Interactive terminal interface (Ratatui + Crossterm) for the QVM-Lite virtual machine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "qvm_tui"
+path = "src/lib.rs"
+
+[dependencies]
+qvm-bytecode = { workspace = true }
+qvm-assembler = { workspace = true }
+qvm-core = { workspace = true }
+ratatui = { workspace = true }
+crossterm = { workspace = true }

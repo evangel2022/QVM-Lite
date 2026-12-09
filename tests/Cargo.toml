@@ -1,0 +1,61 @@
+[package]
+name = "qvm-tests"
+description = "Cross-crate integration, quantum-correctness, bytecode and security test suites for QVM-Lite"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# A library target keeps `cargo test --workspace` running every test file under
+# tests/ (see `[[test]]` entries below); the sources live in the directories
+# required by the task book: tests/integration, tests/quantum, tests/bytecode.
+[lib]
+name = "qvm_tests"
+path = "support/lib.rs"
+
+[[test]]
+name = "cli_end_to_end"
+path = "integration/cli_end_to_end.rs"
+
+[[test]]
+name = "examples_compile"
+path = "integration/examples_compile.rs"
+
+[[test]]
+name = "pipeline_roundtrip"
+path = "integration/pipeline_roundtrip.rs"
+
+[[test]]
+name = "quantum_gates"
+path = "quantum/quantum_gates.rs"
+
+[[test]]
+name = "bell_statistics"
+path = "quantum/bell_statistics.rs"
+
+[[test]]
+name = "ghz_and_decoherence"
+path = "quantum/ghz_and_decoherence.rs"
+
+[[test]]
+name = "teleportation"
+path = "quantum/teleportation.rs"
+
+[[test]]
+name = "unitarity"
+path = "quantum/unitarity.rs"
+
+[[test]]
+name = "bytecode_format"
+path = "bytecode/bytecode_format.rs"
+
+[[test]]
+name = "bytecode_hostile"
+path = "bytecode/bytecode_hostile.rs"
+
+[dependencies]
+qvm-isa = { workspace = true }
+qvm-bytecode = { workspace = true }
+qvm-assembler = { workspace = true }
+qvm-core = { workspace = true }

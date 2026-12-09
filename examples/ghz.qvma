@@ -1,0 +1,24 @@
+# ghz.qvma — the 3-qubit GHZ state: (|000> + |111>) / sqrt(2)
+#
+# The natural extension of the Bell pair: three qubits are entangled so
+# that only the all-zero and all-one outcomes are possible. Any
+# correlation of fewer than three qubits is zero.
+
+.source "ghz.qvma"
+.name "ghz"
+.desc "3-qubit GHZ state: |000> or |111>, nothing else"
+
+QALLOC q0
+QALLOC q1
+QALLOC q2
+
+        H q0                 ; (|0> + |1>)/sqrt(2) on q0
+        CNOT q0, q1          ; entangle q1
+        CNOT q1, q2          ; entangle q2
+        BARRIER q0, q1, q2   ; all three qubits are now correlated
+
+        MEASURE q0, r0
+        MEASURE q1, r1
+        MEASURE q2, r2
+
+HALT

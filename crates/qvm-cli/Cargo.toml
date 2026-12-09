@@ -1,0 +1,28 @@
+[package]
+name = "qvm-cli"
+description = "The qvm command line interface for the QVM-Lite quantum assembly VM"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+default-run = "qvm"
+
+[lib]
+name = "qvm_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "qvm"
+path = "src/main.rs"
+
+[dependencies]
+qvm-isa = { workspace = true }
+qvm-bytecode = { workspace = true }
+qvm-assembler = { workspace = true }
+qvm-core = { workspace = true }
+qvm-tui = { workspace = true }
+clap = { workspace = true }

@@ -1,0 +1,11 @@
+console input mode BEFORE tui: 0x01F7
+TUI running: True
+TUI exited on 'q': True (exit code 0)
+console input mode AFTER tui:  0x01F7
+console input mode restored exactly: True
+raw mode off (ENABLE_LINE_INPUT set): True
+echo restored (ENABLE_ECHO_INPUT set): True
+
+input queue accepts new events: pending=7, readable text="ok"
+
+result: PASS - terminal fully restored

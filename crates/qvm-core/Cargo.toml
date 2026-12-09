@@ -1,0 +1,21 @@
+[package]
+name = "qvm-core"
+description = "QVM-Lite execution core: state-vector simulator, quantum registers, measurement and virtual machine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "qvm_core"
+path = "src/lib.rs"
+
+[dependencies]
+qvm-isa = { workspace = true }
+qvm-bytecode = { workspace = true }
+rand = { workspace = true }
+rand_chacha = { workspace = true }

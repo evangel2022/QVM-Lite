@@ -1,0 +1,21 @@
+# bell.qvma — the Bell state (Phi+): (|00> + |11>) / sqrt(2)
+#
+# Two qubits are entangled. Measuring either one always yields the same
+# bit as the other, so only "00" and "11" are ever observed - never "01"
+# or "10". That is the canonical sample for the 10 000-shot statistical
+# test in tests/quantum/bell_statistics.rs.
+
+.source "bell.qvma"
+.name "bell"
+.desc "Bell pair: perfectly correlated measurement outcomes"
+
+QALLOC q0
+QALLOC q1
+
+        H q0                 ; superposition on q0
+        CNOT q0, q1          ; flip q1 when q0 is |1>  ->  (|00> + |11>)/sqrt(2)
+
+        MEASURE q0, r0       ; r0 = r1 always
+        MEASURE q1, r1
+
+HALT

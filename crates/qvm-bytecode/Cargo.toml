@@ -1,0 +1,9 @@
+[package]
+name = "qvm-bytecode"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+qvm-isa = { workspace = true }
+[dev-dependencies]
+tempfile = "3"

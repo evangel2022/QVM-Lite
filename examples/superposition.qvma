@@ -1,0 +1,17 @@
+# superposition.qvma — the smallest interesting quantum program.
+#
+# One qubit is put into an equal superposition of |0> and |1> with a
+# Hadamard gate, then measured. Over many shots the two outcomes appear
+# with (almost) equal frequency: 50% / 50%.
+
+.source "superposition.qvma"
+.name "superposition"
+.desc "H on one qubit: a fair coin flip"
+
+QALLOC q0
+
+        H q0                 ; |0> -> (|0> + |1>) / sqrt(2)
+
+        MEASURE q0, r0       ; Born rule: 0 or 1, each with probability 1/2
+
+HALT

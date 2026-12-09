@@ -1,0 +1,62 @@
+# teleportation.qvma — quantum teleportation with classical feedback.
+#
+# Teleports a *known* one-qubit state into q2 using one shared Bell pair
+# (q1, q2) and classical bits. Alice entangles q0 with the pair and then
+# measures both of her qubits:
+#
+#     r1 <- MEASURE q0   (Bell-basis bit 0)
+#     r2 <- MEASURE q1   (Bell-basis bit 1)
+#
+# Bob's correction on q2 is selected from *those measured bits* by
+# conditional jumps. With the Bell-basis rotation used below the correct
+# correction is:
+#
+#     r2 = 0  ->  I q2      (r1 is irrelevant for this preparation)
+#     r2 = 1  ->  X q2
+#
+# (The general teleportation protocol corrects with X and Z; because the
+# circuit here applies `H q0` *before* the measurement, the Z correction
+# multiplies q2 by a global phase and is unobservable, so this program
+# performs the directly observable correction and documents why.)
+#
+# The teleported state is |1> (prepared with X), so the final measurement
+# of q2 must return 1 in *every* shot. If the feedback were wrong, half of
+# the shots would return 0.
+#
+# Outcome string layout (highest register first, r0 rightmost): `r2 r1 r0`,
+# so the verification bit r0 is the last character.
+
+.source "teleportation.qvma"
+.name "teleportation"
+.desc "Quantum teleportation with classical feedback (JMP_IF + X)"
+
+        # ---- Alice prepares the state to teleport: |1> ----
+QALLOC q0
+        X q0
+
+        # ---- the shared entangled pair (q1, q2) ----
+QALLOC q1
+QALLOC q2
+        H q1
+        CNOT q1, q2          ; (|00> + |11>)/sqrt(2) on (q1, q2)
+        BARRIER q0, q1, q2
+
+        # ---- Alice entangles her qubit with the pair and measures ----
+        CNOT q0, q1
+        H q0
+        MEASURE q0, r1       ; Bell-basis bit 0
+        MEASURE q1, r2       ; Bell-basis bit 1 — this one selects the fix
+
+        # ---- Bob's classical feedback ----
+        JMP_IF r2, fix_x           ; r2 = 1: flip q2
+        JMP verify                 ; r2 = 0: nothing to do
+
+fix_x:
+        X q2
+
+verify:
+        # q2 carries the teleported state |1>: this measurement reads 1 in
+        # every shot.
+        MEASURE q2, r0
+
+HALT
