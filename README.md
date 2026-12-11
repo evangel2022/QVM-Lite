@@ -22,6 +22,16 @@
 
 ---
 
+### Contact the Author
+
+**Lei Meng**
+
+📧 [evangel2022@163.com](mailto:evangel2022@163.com)
+
+For collaboration, technical discussion, feedback and project inquiries, feel free to contact the author.
+
+---
+
 ## What is QVM-Lite?
 
 QVM-Lite assembles QVM assembly (`.qvma`), stores verified programs as QVM
